@@ -1,0 +1,99 @@
+spring:
+  # 应用名称已在 bootstrap.yml 中配置
+  
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:javaguide}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD}  # 必须通过环境变量配置
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}  # 如果Redis有密码，通过环境变量配置
+      database: ${REDIS_DATABASE:0}
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 50
+          max-idle: 20
+          min-idle: 5
+          max-wait: 3000ms
+  
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000
+      cache-null-values: false
+  
+  ai:
+    openai:
+      # AI配置 - 必须通过环境变量配置API密钥
+      api-key: ${AI_API_KEY}  # 必须通过环境变量配置
+      base-url: ${AI_BASE_URL:https://api.deepseek.com}
+      chat:
+        options:
+          model: ${AI_MODEL:deepseek-chat}
+          temperature: 0.7
+
+server:
+  port: 8081
+
+# 前端域名配置（支持 Nacos 管理和环境变量）
+cors:
+  allowed-origins:
+    - http://localhost:5173
+    - http://localhost:3000
+    - ${CORS_ORIGINS:${NACOS_CORS_ORIGINS:}}
+
+logging:
+  level:
+    com.javaguide: DEBUG
+
+# JWT配置 - 必须通过环境变量配置密钥
+jwt:
+  secret: ${JWT_SECRET}  # 必须通过环境变量配置，建议使用至少32字符的随机字符串
+  expire-time: ${JWT_EXPIRE_TIME:86400000}
+
+# Actuator 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,loggers,env,beans,threaddump,heapdump,caches
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,db,redis
+    metrics:
+      tags:
+        application: javaguide-backend
+  health:
+    db:
+      enabled: true
+    redis:
+      enabled: true
+    disk:
+      enabled: true
+  info:
+    env:
+      enabled: true
+  server:
+    port: ${ACTUATOR_PORT:}

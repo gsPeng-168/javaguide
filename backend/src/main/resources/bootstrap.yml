@@ -1,0 +1,40 @@
+# ============================================
+# Nacos 配置中心引导文件
+# ============================================
+# 此文件在 application.yml 之前加载，用于连接 Nacos 配置中心
+# 需配合 Nacos Server 使用
+
+spring:
+  application:
+    name: javaguide-backend
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+      username: ${NACOS_USERNAME:nacos}
+      password: ${NACOS_PASSWORD:nacos}
+      config:
+        file-extension: yaml
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        enabled: ${NACOS_CONFIG_ENABLED:true}
+        refresh-enabled: true
+        shared-configs:
+          - data-id: common.yaml
+            group: ${NACOS_GROUP:DEFAULT_GROUP}
+            refresh: true
+          - data-id: ai-config.yaml
+            group: ${NACOS_GROUP:DEFAULT_GROUP}
+            refresh: true
+      discovery:
+        enabled: ${NACOS_DISCOVERY_ENABLED:true}
+        namespace: ${NACOS_NAMESPACE:}
+
+nacos:
+  config:
+    bootstrap:
+      enabled: true
+    server-addr: ${spring.cloud.nacos.server-addr}
+    username: ${spring.cloud.nacos.username}
+    password: ${spring.cloud.nacos.password}
+
+
