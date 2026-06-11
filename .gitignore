@@ -62,6 +62,8 @@ bootstrap-local.yml
 # Nacos - 本地配置中心，不上传
 nacos/
 nacos-server/
+nacos-server-*.tar.gz
+nacos-server-*.zip
 
 # Database
 *.db
