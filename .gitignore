@@ -65,6 +65,11 @@ nacos-server/
 nacos-server-*.tar.gz
 nacos-server-*.zip
 
+# Project analysis documents - 项目分析文档，不上传
+PROJECT-ANALYSIS.md
+IDEA_STARTUP.md
+ADDRESSES.md
+
 # Database
 *.db
 *.sql
